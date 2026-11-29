@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Ledger — Every dollar has a job</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker">The Marlowe Household · November 2026 · Zero-Based Budget</p>
+  <h1>Zero Ledger</h1>
+  <p class="tagline">Every dollar has a job before the month begins.</p>
+  <nav class="tabs" aria-label="Budget sections">
+    <a href="#/overview" data-route="overview">Overview</a>
+    <a href="#/envelopes" data-route="envelopes">Envelopes</a>
+    <a href="#/year" data-route="year">Year in review</a>
+    <a href="#/log" data-route="log">Quick log</a>
+  </nav>
+</header>
+
+<main id="stage">
+  <section id="view-overview" class="view" aria-label="Overview">
+    <div class="proof" role="status">
+      <span class="seal" aria-hidden="true">✓</span>
+      <div>
+        <p class="proof-big">UNASSIGNED&nbsp; $0.00</p>
+        <p class="proof-sub">BALANCED — income $6,400 = assigned $6,400 · Zero-Based Balance Proof</p>
+      </div>
+      <p class="proof-date">Checked Nov 28, 2026</p>
+    </div>
+
+    <div class="kpis">
+      <article class="kpi"><p class="kpi-label">Monthly income</p><p class="kpi-value">$6,400</p><p class="kpi-note">Salaries $5,200 + freelance $900 + interest $300</p></article>
+      <article class="kpi"><p class="kpi-label">Assigned to jobs</p><p class="kpi-value">$6,400</p><p class="kpi-note">Needs $3,200 · Wants $1,920 · Savings $1,280</p></article>
+      <article class="kpi"><p class="kpi-label">Spent to date</p><p class="kpi-value">$3,437</p><p class="kpi-note">of $5,120 spending plan · $1,683 left to spend</p></article>
+      <article class="kpi"><p class="kpi-label">Left in checking</p><p class="kpi-value">$1,683</p><p class="kpi-note">Savings $1,280 already moved to goals</p></article>
+    </div>
+
+    <section class="panel" aria-label="50 30 20 plan">
+      <h2>The 50 / 30 / 20 plan</h2>
+      <div id="splitBars"></div>
+      <div id="cashflowBar"></div>
+      <p class="fineprint">Cashflow: one stacked bar of the whole $6,400 — needs, wants and savings side by side.</p>
+    </section>
+
+    <section class="panel" aria-label="Recent ledger">
+      <h2>Ledger — latest entries</h2>
+      <table class="ledger">
+        <thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="num">Amount</th></tr></thead>
+        <tbody id="ledgerRows"></tbody>
+      </table>
+      <p class="fineprint">Every entry lands in exactly one category, so ledger and plan always agree.</p>
+    </section>
+  </section>
+
+  <section id="view-envelopes" class="view" aria-label="Envelopes" hidden>
+    <h2>Sinking funds — envelopes</h2>
+    <p class="lede">Big bills never surprise this house. Each envelope is funded a little every month, so the money is waiting when the bill arrives.</p>
+    <div id="envelopeGrid" class="envelope-grid"></div>
+    <section class="panel" aria-label="Savings goals">
+      <h2>Savings goals</h2>
+      <div id="goalList"></div>
+    </section>
+  </section>
+
+  <section id="view-year" class="view" aria-label="Year in review" hidden>
+    <h2>Year in review — twelve months of saving</h2>
+    <p class="lede">Recorded January–October: <strong>$11,600</strong> saved. November–December plan adds <strong>$2,560</strong>, for a full-year plan of <strong>$14,160</strong> · monthly average <strong>$1,180</strong>.</p>
+    <div id="yearChart"></div>
+    <section class="panel" aria-label="Bill calendar">
+      <h2>December bill calendar</h2>
+      <div id="billCalendar"></div>
+    </section>
+  </section>
+
+  <section id="view-log" class="view" aria-label="Quick log" hidden>
+    <h2>Quick log — thirty seconds, done</h2>
+    <p class="lede">Log a purchase the moment it happens. The totals on this page move with it.</p>
+    <form id="quickForm" class="quick-form">
+      <label>Amount (USD) <input id="quickAmount" type="number" min="0.01" step="0.01" placeholder="24.50" required></label>
+      <label>Category
+        <select id="quickCategory"></select>
+      </label>
+      <label>Note <input id="quickNote" type="text" maxlength="60" placeholder="Corner bakery"></label>
+      <button type="submit">Add to ledger</button>
+    </form>
+    <p id="quickEcho" class="echo" aria-live="polite"></p>
+    <section class="panel" aria-label="Subscription audit">
+      <h2>Subscription audit</h2>
+      <div id="subscriptionList"></div>
+      <p class="fineprint">Streaming budget $85 a month · subscriptions $78.47 + one $6.53 rental = $85.00 spent.</p>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <p>Zero Ledger · Marlowe household · November 2026 · Nothing leaves this page.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="charts.js"></script>
+<script src="views.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
